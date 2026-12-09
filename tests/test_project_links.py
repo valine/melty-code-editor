@@ -93,6 +93,11 @@ def test_diff_with_links_views_without_sharing_editor_state(monkeypatch):
     assert private_a is not private_b and (private_a.version, private_b.version) == ('current', 'HEAD')
     set_binding(first, 'diff_with', None)
     first.draw_state._kwargs = resolve_parameters(first, endpoints)
+    assert first.draw_state._kwargs['diff_with'] is None
+    # An unbound sibling still auto-links to the nearest editor, so it is unlinked too.
+    assert comparison_pairs(live) != []
+    set_binding(second, 'diff_with', None)
+    second.draw_state._kwargs = resolve_parameters(second, endpoints)
     assert comparison_pairs(live) == []
 
 
