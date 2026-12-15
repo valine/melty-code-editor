@@ -1,5 +1,8 @@
 # melty_code_editor
 
+**Read [MeltyGUI’s AGENTS.md](../meltygui/AGENTS.md) first.** Follow its
+guidance when building or changing any app or view in this project.
+
 A Melty app: `editor.py` draws `meltygui_pro.draw_code_editor` with the app's
 `OpenFiles`. MeltyGUI provides the window/rendering toolkit, shared text and
 inspection views, file browser, and save lifecycle. MeltyGUI Pro provides the
